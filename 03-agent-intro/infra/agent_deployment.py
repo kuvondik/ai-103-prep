@@ -14,7 +14,7 @@ load_dotenv()
 project_endpoint = os.getenv("PROJECT_ENDPOINT")
 deployment_model_name = os.getenv("DEPLOYMENT_MODEL_NAME")
 
-config_path = Path("config.yml")
+config_path = Path("config.yaml")
 with open(config_path, "r") as file:
     config = yaml.safe_load(file)
 

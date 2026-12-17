@@ -36,7 +36,7 @@ resource_group_name = os.getenv("AZURE_RESOURCE_GROUP")
 foundry_name = os.getenv("FOUNDRY_NAME")
 knowledge_base_folder = os.getenv("KNOWLEDGE_BASE_FOLDER")
 
-config_path = Path("config.yml")
+config_path = Path("config.yaml")
 with open(config_path, "r") as file:
     config = yaml.safe_load(file)
 

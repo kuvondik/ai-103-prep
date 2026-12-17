@@ -1,0 +1,97 @@
+import os
+import sys
+from pathlib import Path
+
+import yaml
+from azure.ai.projects import AIProjectClient
+from azure.ai.projects.models import (
+    AgentVersionDetails,
+    PromptAgentDefinition,
+)
+from azure.core.exceptions import HttpResponseError
+from azure.identity import DefaultAzureCredential
+from dotenv import load_dotenv
+
+from configs.names import AgentName
+
+load_dotenv()
+
+# ============================================
+# Configuration
+# ============================================
+
+project_endpoint = os.getenv("PROJECT_ENDPOINT")
+deployment_model_name = os.getenv("DEPLOYMENT_MODEL_NAME")
+
+config_path = Path("configs/config.yaml")
+with open(config_path, "r") as file:
+    config = yaml.safe_load(file)
+
+
+# ============================================
+# Agent Creation
+# ============================================
+
+def create_or_update_agent(
+    project_client: AIProjectClient,
+    deployment_model_name: str,
+    agentConfig: dict
+) -> AgentVersionDetails:
+    name = AgentName(agentConfig["name"]).value
+    instructions = agentConfig["instructions"]
+
+    try:
+
+        print(f"\n🤖 Creating or updating agent: {name}")
+        agent = project_client.agents.create_version(
+            agent_name=name,
+            definition=PromptAgentDefinition(
+                model=deployment_model_name,
+                instructions=instructions,
+            )
+        )
+
+        print(f"✅ Agent created or updated successfully (ID: {agent.id})")
+
+        return agent
+    
+    except HttpResponseError as e:
+        print(f"❌ Azure REST API Error: {e.message}")
+        raise
+
+    except Exception as e:
+        print(f"❌ Unexpected error: {e!s}")
+        raise
+
+
+def main() -> int:
+    print("🚀 Starting agent deployment to Microsoft Foundry...")
+    print("=" * 60)
+  
+    try:
+        credential = DefaultAzureCredential()
+        with AIProjectClient(
+            endpoint=project_endpoint, 
+            credential=credential
+        ) as project_client:
+            
+            print(f"🛜 Connected to Microsoft Foundry project at: {project_endpoint}")
+
+            for agentConfig in config["agents"]:
+                agent = create_or_update_agent(
+                    project_client,
+                    deployment_model_name,
+                    agentConfig
+                )
+                print(agent)
+
+            print("✅ All agents are deployed successfully!")
+        
+        return 0
+    except Exception as e:  # noqa: BLE001
+        print(f"❌ Deployment failed: {e!s}")
+        return 1
+
+
+if __name__=="__main__":
+    sys.exit(main())

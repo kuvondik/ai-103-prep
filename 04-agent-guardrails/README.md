@@ -1,24 +1,24 @@
 # 04 - Agent Guardrails
 
-Builds on project 03. Creates a custom guardrail (RAI) policy from the `guardrails` section of `config.yml` (jailbreak, indirect prompt injection, content harms, profanity, protected materials), attaches it to the agent, and chats with it.
+Builds on project 03. Creates a custom guardrail (RAI) policy from the `guardrails` section of `config.yaml` (jailbreak, indirect prompt injection, content harms, profanity, protected materials), attaches it to the agent, and chats with it.
 
 ## Run
 
-1. Sign in and install dependencies:
+1. Sign in and install dependencies (Python 3.14, see `.python-version`):
    ```bash
    az login
-   bash scripts/environment_setup.sh    # uv sync, create .env
+   bash scripts/1-env_setup.sh    # uv sync, create .env
    source .venv/bin/activate
    ```
 2. Deploy the Foundry resources (edit names in the script first):
    ```bash
-   bash scripts/deployment.sh
+   bash scripts/2-deployment.sh
    ```
 3. Fill in `.env`:
    - `FOUNDRY_NAME`: deployment output `ai_foundry_name`
    - `PROJECT_ENDPOINT`: deployment output `project_endpoint`
    - `DEPLOYMENT_MODEL_NAME`: deployment output `model_deployment_name`
-   - `AGENT_NAME` and `RAI_POLICY_NAME`: same as `agent_name` and `guardrails.rai_policy_name` in `config.yml`
+   - `AGENT_NAME` and `RAI_POLICY_NAME`: same as `agent_name` and `guardrails.rai_policy_name` in `config.yaml`
    - `AZURE_SUBSCRIPTION_ID` (`az account show --query id -o tsv`) and `AZURE_RESOURCE_GROUP` (`ai-sandbox-rg`)
 4. Create the guardrail policy and the agent:
    ```bash
@@ -32,5 +32,5 @@ Builds on project 03. Creates a custom guardrail (RAI) policy from the `guardrai
 ## Clean up
 
 ```bash
-bash scripts/cleanup.sh
+bash scripts/3-cleanup.sh
 ```

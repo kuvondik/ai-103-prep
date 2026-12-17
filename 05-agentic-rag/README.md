@@ -12,18 +12,18 @@ An agent that answers from your own documents. The project:
 1. Sign in and install dependencies (Python 3.15, see `.python-version`):
    ```bash
    az login
-   bash scripts/env_setup.sh    # uv sync, create .env
+   bash scripts/1-env_setup.sh    # uv sync, create .env
    source .venv/bin/activate
    ```
-2. Edit `infra/main.bicepparam` (Foundry name, region, models), then preview and deploy the stack:
+2. Edit `infra/main.bicepparam` (Foundry name, region, models) and the matching names in `scripts/2-deployment.sh` and `scripts/3-cleanup.sh`, then preview and deploy the stack:
    ```bash
-   bash scripts/deployment.sh
+   bash scripts/2-deployment.sh
    ```
 3. Fill in `.env`:
    - `FOUNDRY_NAME`: `aiFoundryName` from `infra/main.bicepparam`
    - `PROJECT_ENDPOINT`: stack output `foundryProjectEndpoint` (`https://<foundry-name>.services.ai.azure.com/api/projects/<foundry-name>-proj`)
    - `DEPLOYMENT_MODEL_NAME`: `llmModelName` from `infra/main.bicepparam`
-   - `AGENT_NAME` and `RAI_POLICY_NAME`: same as `agent_name` and `guardrails.rai_policy_name` in `config.yml`
+   - `AGENT_NAME` and `RAI_POLICY_NAME`: same as `agent_name` and `guardrails.rai_policy_name` in `config.yaml`
    - `AZURE_SUBSCRIPTION_ID` (`az account show --query id -o tsv`) and `AZURE_RESOURCE_GROUP` (`rgName` from `infra/main.bicepparam`)
    - `KNOWLEDGE_BASE_FOLDER`: `knowledge-base`
 4. Add your documents (`.pdf`, `.md`, `.txt`, `.docx`, ...) to `knowledge-base/`, then index them and create the agent:
@@ -35,10 +35,10 @@ An agent that answers from your own documents. The project:
    python app.py
    ```
 
-Agent name, system prompt and guardrail settings are in `config.yml`.
+Agent name, system prompt and guardrail settings are in `config.yaml`.
 
 ## Clean up
 
 ```bash
-bash scripts/cleanup.sh
+bash scripts/3-cleanup.sh
 ```

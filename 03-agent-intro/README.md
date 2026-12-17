@@ -1,23 +1,23 @@
 # 03 - Agent Intro
 
-Deploys Foundry with Bicep, creates a prompt agent from `config.yml` (name and system prompt), and chats with it in the console.
+Deploys Foundry with Bicep, creates a prompt agent from `config.yaml` (name and system prompt), and chats with it in the console.
 
 ## Run
 
-1. Sign in and install dependencies:
+1. Sign in and install dependencies (Python 3.14, see `.python-version`):
    ```bash
    az login
-   bash scripts/environment_setup.sh    # uv sync, create .env
+   bash scripts/1-env_setup.sh    # uv sync, create .env
    source .venv/bin/activate
    ```
 2. Deploy the Foundry resources (edit names in the script first):
    ```bash
-   bash scripts/deployment.sh
+   bash scripts/2-deployment.sh
    ```
 3. Fill in `.env`:
    - `PROJECT_ENDPOINT`: deployment output `project_endpoint`
    - `DEPLOYMENT_MODEL_NAME`: deployment output `model_deployment_name`
-   - `AGENT_NAME`: same as `agent_name` in `config.yml`
+   - `AGENT_NAME`: same as `agent_name` in `config.yaml`
 4. Create or update the agent:
    ```bash
    python infra/agent_deployment.py
@@ -30,5 +30,5 @@ Deploys Foundry with Bicep, creates a prompt agent from `config.yml` (name and s
 ## Clean up
 
 ```bash
-bash scripts/cleanup.sh
+bash scripts/3-cleanup.sh
 ```

@@ -7,12 +7,12 @@ Deploys a Microsoft Foundry resource with a model using Bicep, then runs a strea
 1. Sign in and install dependencies (Python 3.15, see `.python-version`):
    ```bash
    az login
-   bash scripts/00_environment_setup.sh    # uv sync, create .env
+   bash scripts/1-env_setup.sh    # uv sync, create .env
    source .venv/bin/activate
    ```
 2. Deploy the resources (edit names in the script first):
    ```bash
-   bash scripts/01_resource_deployment.sh
+   bash scripts/2-deployment.sh
    ```
 3. Configure the app. Set the following in `.env` (created by the setup script, or copy it from `.env.example`): `OPENAI_ENDPOINT` (deployment output `openai_endpoint`) and `MODEL_DEPLOYMENT_NAME` (deployment output `llm_model_deployment_name`, i.e. `<foundry-name>-llm-deploy`).
 4. Chat (type `quit` to exit):
@@ -20,10 +20,10 @@ Deploys a Microsoft Foundry resource with a model using Bicep, then runs a strea
    python llm_execution.py
    ```
 
-The system prompt is set in `config.yml`.
+The system prompt is set in `config.yaml`.
 
 ## Clean up
 
 ```bash
-bash scripts/02_resource_deletion.sh
+bash scripts/3-cleanup.sh
 ```

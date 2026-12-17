@@ -10,7 +10,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 # Configuration & initialization
-config_path = Path("config.yml")
+config_path = Path("config.yaml")
 with open(config_path, "r") as file:
     config = yaml.safe_load(file)
 

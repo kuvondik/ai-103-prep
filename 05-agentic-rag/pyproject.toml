@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "Agentic RAG Chatbot"
 readme = "README.md"
 authors = [
-    { name = "kuvondik", email = "work.kuvondik@outlook.com" }
+    { name = "Kuvondik Sayfiddinov", email = "work.kuvondik@outlook.com" }
 ]
 requires-python = ">=3.15"
 dependencies = [
