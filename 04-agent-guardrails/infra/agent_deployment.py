@@ -296,7 +296,7 @@ def create_or_update_agent(
         print(f"Azure REST API Error: {e.message}")
         raise
     except Exception as e:
-        print(f"Unexpected error: {str(e)}")
+        print(f"Unexpected error: {e!s}")
         raise
 
 def main() -> int:
@@ -304,27 +304,26 @@ def main() -> int:
     print("=" * 60)
   
     try:
-        credential = DefaultAzureCredential()
-        policy_arm_id = create_or_update_rai_policy(
+        with DefaultAzureCredential() as credential, \
+                     AIProjectClient(endpoint=project_endpoint, credential=credential) as project_client:
+            policy_arm_id = create_or_update_rai_policy(
                         credential, 
                         subscription_id, 
                         resource_group_name, 
                         foundry_name,
                         config)
-        with AIProjectClient(
-            endpoint=project_endpoint, 
-            credential=credential
-            ) as project_client:
+            
             print(f"Connected to Microsoft Foundry project at: {project_endpoint}")
-            agent = create_or_update_agent(
+            create_or_update_agent(
                 project_client,
                 config,
                 deployment_model_name,
-                policy_arm_id)
-            print(f"Agent deployment completed successfully! ")
+                policy_arm_id
+            )
+            print("Agent deployment completed successfully! ")
         return 0
-    except Exception as e:
-        print(f"Deployment failed: {str(e)}")
+    except Exception as e:  # noqa: BLE001
+        print(f"Deployment failed: {e!s}")
         return 1
 
 if __name__=="__main__":

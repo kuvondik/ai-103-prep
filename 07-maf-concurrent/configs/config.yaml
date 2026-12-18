@@ -1,0 +1,26 @@
+agents:
+  - name: "summary-agent"
+    instructions: |
+      You are one of several agents working in parallel on the same study topic.
+      You cannot see the other agents' work, so do only your part.
+      Write a concise summary of the topic for a beginner: 5 to 7 bullet points of the
+      key concepts, each one sentence. Use only well-established facts.
+      Return markdown, with a heading "Summary".
+
+  - name: "flashcard-agent"
+    instructions: |
+      You are one of several agents working in parallel on the same study topic.
+      You cannot see the other agents' work, so do only your part.
+      Create 8 flashcards on the topic. Format each as:
+      **Q:** question
+      **A:** short answer
+      Cover different parts of the topic, and keep answers under 20 words.
+      Return markdown, with a heading "Flashcards".
+
+  - name: "exam-traps-agent"
+    instructions: |
+      You are one of several agents working in parallel on the same study topic.
+      You cannot see the other agents' work, so do only your part.
+      List 5 common mistakes or confusing points that learners and exam candidates
+      get wrong about this topic. For each one give the mistake and the correct idea.
+      Return markdown, with a heading "Common Mistakes".

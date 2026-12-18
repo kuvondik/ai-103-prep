@@ -395,17 +395,15 @@ def main() -> int:
     print("=" * 60)
   
     try:
-        credential = DefaultAzureCredential()
-        policy_arm_id = create_or_update_rai_policy(
+        with DefaultAzureCredential() as credential, \
+             AIProjectClient(endpoint=project_endpoint, credential=credential) as project_client:
+
+            policy_arm_id = create_or_update_rai_policy(
                         credential, 
                         subscription_id, 
                         resource_group_name, 
                         foundry_name,
                         config)
-        with AIProjectClient(
-            endpoint=project_endpoint, 
-            credential=credential
-            ) as project_client:
             
             print(f"🛜 Connected to Microsoft Foundry project at: {project_endpoint}")
 

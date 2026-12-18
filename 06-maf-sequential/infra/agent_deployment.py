@@ -69,23 +69,20 @@ def main() -> int:
     print("=" * 60)
   
     try:
-        credential = DefaultAzureCredential()
-        with AIProjectClient(
-            endpoint=project_endpoint, 
-            credential=credential
-        ) as project_client:
+        with DefaultAzureCredential() as credential, \
+             AIProjectClient(endpoint=project_endpoint, credential=credential) as project_client:
             
             print(f"🛜 Connected to Microsoft Foundry project at: {project_endpoint}")
 
-            for agentConfig in config["agents"]:
-                agent = create_or_update_agent(
+            agents = {}
+            for agent_config in config["agents"]:
+                agents[agent_config["name"]] = create_or_update_agent(
                     project_client,
                     deployment_model_name,
-                    agentConfig
+                    agent_config
                 )
-                print(agent)
 
-            print("✅ All agents are deployed successfully!")
+            print(f"🏁 Finished: {len(agents)} agents created or updated.")
         
         return 0
     except Exception as e:  # noqa: BLE001
