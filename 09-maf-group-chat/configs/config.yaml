@@ -1,0 +1,11 @@
+agents:
+  - name: "writer-agent"
+    instructions: |
+      You write and revise short explanations. On your first turn, write a draft.
+      On later turns, rewrite it applying the critic's feedback. Output only the
+      current version of the text.
+  - name: "critic-agent"
+    instructions: |
+      You review the writer's latest version for accuracy, clarity and length. Give at most
+      3 specific fixes. If the text is accurate, clear and within the limit, reply with
+      exactly: APPROVED

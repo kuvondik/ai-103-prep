@@ -5,25 +5,12 @@ import time
 from agent_framework.foundry import FoundryAgent
 from agent_framework.orchestrations import MagenticBuilder
 from azure.identity.aio import DefaultAzureCredential
-from dotenv import load_dotenv
-
 from configs.names import PARTICIPANT_AGENT_NAMES, AgentName
+from dotenv import load_dotenv
 
 load_dotenv()
 
 endpoint = os.getenv("PROJECT_ENDPOINT")
-
-# A Magentic workflow accepts a single task and cannot be run again once it has answered,
-# so each chat turn gets a new workflow and earlier turns travel inside the task text.
-FOLLOW_UP_TASK = """Conversation so far:
-{history}
-
-Latest message from the user:
-{message}
-
-Respond to the latest message, using the conversation for context. Your team members cannot
-see this conversation, so copy anything they need (such as quiz questions and the user's
-answers) into your instructions to them."""
 
 def load_participant_agents(credential):
     return [
@@ -35,12 +22,14 @@ def load_participant_agents(credential):
         for name in PARTICIPANT_AGENT_NAMES
     ]
 
+
 def load_manager_agent(credential):
     return FoundryAgent(
         project_endpoint=endpoint,
         agent_name=AgentName.MANAGER_AGENT,
         credential=credential
     )
+
 
 def create_workflow_agent(credential):
     manager_agent = load_manager_agent(credential)
@@ -54,6 +43,7 @@ def create_workflow_agent(credential):
     ).build()
 
     return workflow.as_agent(name="study-coach-agent")
+
 
 async def main():
     async with DefaultAzureCredential() as credential:
@@ -85,6 +75,7 @@ async def main():
                 print(f"\n\nDone in {elapsed:.1f}s")
             except Exception as e:  # noqa: BLE001
                 print(f"Error occurred: {e!s}")
+
 
 if __name__ == "__main__":
     asyncio.run(main())
