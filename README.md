@@ -11,16 +11,17 @@ Hands-on Microsoft Foundry practice projects, built step by step: from a first m
 | 05 | [agentic-rag](05-agentic-rag) | Agent with File Search over your own documents, deployed via a Deployment Stack |
 | 06 | [maf-sequential](06-maf-sequential) | Four-agent sequential pipeline (Microsoft Agent Framework) that turns a topic into a reviewed quiz, with Application Insights tracing |
 | 07 | [maf-concurrent](07-maf-concurrent) | Three agents running in parallel (Microsoft Agent Framework) that turn an exam topic into a summary, flashcards and common mistakes |
+| 08 | [maf-magentic](08-maf-magentic) | Study coach where a manager agent directs tutor, quiz and grader agents (Microsoft Agent Framework Magentic orchestration) |
 
 ## Prerequisites
 
 - Azure subscription and [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) (`az login`)
-- Python 3.14+ (3.15 for projects 01, 05, 06 and 07) and [uv](https://docs.astral.sh/uv/)
+- Python 3.14+ (3.15 for projects 01, 05, 06, 07 and 08) and [uv](https://docs.astral.sh/uv/)
 
 ## Before you start
 
 - Each project has its own `README.md` with run steps. Do them in order, as later projects build on earlier ones. Run every command from inside the project's folder.
-- The scripts use the placeholder names `kuvondik-practice` (Foundry resource), `ai-sandbox-rg` (resource group) and `canadacentral` (region). Foundry resource names are globally unique, so change them to your own. In projects 05, 06 and 07 the names appear both in `infra/main.bicepparam` and in the scripts, so change both.
+- The scripts use the placeholder names `kuvondik-practice` (Foundry resource), `ai-sandbox-rg` (resource group) and `canadacentral` (region). Foundry resource names are globally unique, so change them to your own. In projects 05 to 08 the names appear both in `infra/main.bicepparam` and in the scripts, so change both.
 - Copy `.env.example` to `.env` in each project and fill it in. `.env` is git-ignored; never commit it.
-- Projects 03 to 07 reuse the same resource group, Foundry name and (in 03 to 05) agent name. Run each project's cleanup step before starting the next one.
+- Projects 03 to 08 reuse the same resource group, Foundry name and (in 03 to 05) agent name. Run each project's cleanup step before starting the next one.
 - Resources cost money. Run the project's cleanup step when you finish.
