@@ -6,7 +6,8 @@ param rgTags = {
   environment: 'sandbox'
 }
 
-param aiFoundryName = 'kuvondik-practice'
+var suffix = '01'
+param aiFoundryName = 'kuvondik-practice-${suffix}'
 param aiProjectName = '${aiFoundryName}-proj'
 param aiFoundrySkuName = 'S0'
 param aiFoundryIdentityType = 'SystemAssigned'

@@ -5,7 +5,8 @@
   General params
 ==========================
 */
-param aiFoundryName string = 'kuvondik-practice'
+param suffix string = '01'
+param aiFoundryName string = 'kuvondik-practice-${suffix}'
 param aiProjectName string = '${aiFoundryName}-proj'
 
 @allowed([

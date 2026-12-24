@@ -1,6 +1,7 @@
 // https://github.com/microsoft-foundry/foundry-samples/blob/main/infrastructure/infrastructure-setup-bicep/00-basic/main.bicep
  
-param aiFoundryName string = 'kuvondik-practice'
+param suffix string = '01'
+param aiFoundryName string = 'kuvondik-practice-${suffix}'
 param aiProjectName string = '${aiFoundryName}-proj'
 
 @allowed([
