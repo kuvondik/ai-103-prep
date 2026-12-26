@@ -3,7 +3,7 @@
 Hands-on Microsoft Foundry practice projects, built step by step: from a first model call to an agentic RAG chatbot, multi-agent workflows and tool calling.
 
 | # | Project | What it covers |
-|---|---------|----------------|
+| --- | --------- | ---------------- |
 | 01 | [microsoft-foundry-intro](01-microsoft-foundry-intro) | Deploy Foundry + a model with Bicep, chat with it from Python |
 | 02 | [bicep](02-bicep) | Bicep templates: standard, debugging and improved versions |
 | 03 | [agent-intro](03-agent-intro) | Create a Foundry prompt agent and chat with it |
