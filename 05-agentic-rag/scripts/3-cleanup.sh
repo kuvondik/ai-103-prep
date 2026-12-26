@@ -9,6 +9,6 @@ az stack sub list -o table
 
 az cognitiveservices account list-deleted -o table
 az cognitiveservices account purge \
-  --name kuvondik-practice \
+  --name kuvondik-practice-01 \
   --resource-group ai-sandbox-rg \
   --location canadacentral

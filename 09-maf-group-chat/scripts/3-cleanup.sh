@@ -3,7 +3,7 @@
 # Therefore, force delete it before stack deletion. 
 az monitor log-analytics workspace delete \
   --resource-group ai-sandbox-rg \
-  --workspace-name kuvondik-practice-law-tracing \
+  --workspace-name kuvondik-practice-01-law-tracing \
   --force \
   --yes
 
@@ -20,6 +20,6 @@ az cognitiveservices account list-deleted -o table
 
 # Purge foundry account
 az cognitiveservices account purge \
-  --name kuvondik-practice \
+  --name kuvondik-practice-01 \
   --resource-group ai-sandbox-rg \
   --location canadacentral

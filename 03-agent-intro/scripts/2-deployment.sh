@@ -8,7 +8,7 @@ az group create -n ai-sandbox-rg -l canadacentral
 az deployment group create \
 -g ai-sandbox-rg \
 --template-file infra/resource-deployment.bicep \
---parameters aiFoundryName=kuvondik-practice
+--parameters aiFoundryName=kuvondik-practice-01
 
 # 3.Display deployment outputs
 az deployment group show \
