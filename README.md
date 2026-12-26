@@ -18,7 +18,7 @@ Hands-on Microsoft Foundry practice projects, built step by step: from a first m
 ## Prerequisites
 
 - Azure subscription and [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) (`az login`)
-- Python 3.14+ (3.15 for projects 01 and 05 to 10) and [uv](https://docs.astral.sh/uv/)
+- Python 3.15+ and [uv](https://docs.astral.sh/uv/)
 
 ## Before you start
 

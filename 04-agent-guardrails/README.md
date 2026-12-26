@@ -4,7 +4,7 @@ Builds on project 03. Creates a custom guardrail (RAI) policy from the `guardrai
 
 ## Run
 
-1. Sign in and install dependencies (Python 3.14, see `.python-version`):
+1. Sign in and install dependencies (Python 3.15, see `.python-version`):
    ```bash
    az login
    bash scripts/1-env_setup.sh    # uv sync, create .env
