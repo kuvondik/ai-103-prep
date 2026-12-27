@@ -8,7 +8,7 @@ az bicep build --file 01-standard.bicep
 az deployment group create \
 -g ai-sandbox-rg \
 --template-file 01-standard.bicep \
---parameters aiFoundryName=kuvondik-practice
+--parameters aiFoundryName=kuvondik-practice-01
 
 # Display deployment outputs
 az deployment group show \
@@ -25,4 +25,4 @@ az cognitiveservices account list-deleted -o table
 az cognitiveservices account purge \
 -l canadacentral \
 -g ai-sandbox-rg \
--n kuvondik-practice
+-n kuvondik-practice-01

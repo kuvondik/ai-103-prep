@@ -1,6 +1,6 @@
 # ai-103-prep
 
-Hands-on Microsoft Foundry practice projects, built step by step: from a first model call to an agentic RAG chatbot, multi-agent workflows and tool calling.
+Hands-on Microsoft Foundry practice projects, built step by step: from a first model call to an agentic RAG chatbot, multi-agent workflows, tool calling and agent memory.
 
 | # | Project | What it covers |
 | --- | --------- | ---------------- |
@@ -14,6 +14,7 @@ Hands-on Microsoft Foundry practice projects, built step by step: from a first m
 | 08 | [maf-magentic](08-maf-magentic) | Study coach where a manager agent directs tutor, quiz and grader agents (Microsoft Agent Framework Magentic orchestration) |
 | 09 | [maf-group-chat](09-maf-group-chat) | Writer and critic agents taking turns in one conversation (Microsoft Agent Framework group chat) |
 | 10 | [agent-tool-calling](10-agent-tool-calling) | Python expert agent with the Code Interpreter tool, called through the Responses API |
+| 11 | [agent-with-memory](11-agent-with-memory) | Agent with the Memory Search tool, which remembers user preferences across conversations |
 
 ## Prerequisites
 
@@ -23,7 +24,7 @@ Hands-on Microsoft Foundry practice projects, built step by step: from a first m
 ## Before you start
 
 - Each project has its own `README.md` with run steps. Do them in order, as later projects build on earlier ones. Run every command from inside the project's folder.
-- The scripts use the placeholder names `kuvondik-practice` (Foundry resource), `ai-sandbox-rg` (resource group) and `canadacentral` (region). Foundry resource names are globally unique, so change them to your own. In projects 05 to 10 the names appear both in `infra/main.bicepparam` and in the scripts, so change both.
+- The scripts use the placeholder names `kuvondik-practice-01` (Foundry resource), `ai-sandbox-rg` (resource group) and `canadacentral` (region). Foundry resource names are globally unique, so change them to your own. In projects 05 to 11 the names appear both in `infra/main.bicepparam` and in the scripts, so change both.
 - Copy `.env.example` to `.env` in each project and fill it in. `.env` is git-ignored; never commit it.
-- Projects 03 to 10 reuse the same resource group, Foundry name and (in 03 to 05) agent name. Run each project's cleanup step before starting the next one.
+- Projects 03 to 11 reuse the same resource group, Foundry name and (in 03 to 05) agent name. Run each project's cleanup step before starting the next one.
 - Resources cost money. Run the project's cleanup step when you finish.

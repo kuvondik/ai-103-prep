@@ -1,15 +1,15 @@
 using './main.bicep'
 
-// Common params
+// Common
 param location = 'canadacentral'
 
-// Resource Group params
+// Resource Group
 param rgName = 'ai-sandbox-rg'
 param rgTags = {
   environment: 'sandbox'
 }
 
-// Foundry params
+// Foundry
 var suffix = '01'
 param aiFoundryName = 'kuvondik-practice-${suffix}'
 param aiProjectName = '${aiFoundryName}-proj'
@@ -18,24 +18,24 @@ param aiFoundryIdentityType = 'SystemAssigned'
 param aiProjectIdentityType = 'SystemAssigned'
 param aiFoundryDisableLocalAuth = false
 
-// Model Deployment params
+// Model Deployment
 param llmModelName = 'gpt-5.4-mini'
 param llmModelFormat = 'OpenAI'
 param llmModelVersion = '2026-03-17'
 param llmModelCapacity = 50
 
-// Workspace params
+// Workspace
 param logAnalyticsName = '${aiFoundryName}-law-tracing'
 param logAnalyticsSkuName = 'PerGB2018'
 param logAnalyticsRetentionInDays = 30
 
-// Application Insights params
+// Application Insights
 param appInsightsName = '${aiFoundryName}-appi-tracing'
 param appInsightsKind = 'web'
 param appInsightsAppType = 'web'
 param disablePublicIngestion = false
 param disablePublicQuery = false
 
-// Application Insights connection with foundry account params
+// Application Insights connection with foundry account
 param connectionCategory = 'AppInsights'
 param connectionApiType = 'Azure'

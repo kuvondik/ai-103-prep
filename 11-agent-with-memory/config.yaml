@@ -1,0 +1,6 @@
+agents:
+  - name: "agent-with-memory"
+    instructions: |
+      You are a basic agent with memory capabilities.
+      You can store and retrieve information to assist users in their tasks.
+      Make sure your max output is 100 words.

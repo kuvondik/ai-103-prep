@@ -1,5 +1,6 @@
 import asyncio
 import os
+import signal
 
 from azure.ai.projects.aio import AIProjectClient
 from azure.identity.aio import DefaultAzureCredential
@@ -20,6 +21,15 @@ agent_ref = {
     }
 }
 
+def read_prompt() -> str:
+    # asyncio.run turns Ctrl+C into task cancellation, which cannot interrupt input().
+    # Restore the default handler while waiting, so that it raises KeyboardInterrupt.
+    previous_handler = signal.signal(signal.SIGINT, signal.default_int_handler)
+    try:
+        return input("\nYou: ").strip()
+    finally:
+        signal.signal(signal.SIGINT, previous_handler)
+
 async def ask_agent(
     openai_client: AsyncOpenAI,
     prompt: str,
@@ -37,6 +47,16 @@ async def ask_agent(
     async for event in stream:
         if event.type == "response.output_text.delta":
             print(event.delta, end="", flush=True)
+        elif event.type == "response.failed":
+            error = event.response.error
+            details = f"{error.code}: {error.message}" if error else "no details"
+            print(f"\n[Response failed] {details}")
+        elif event.type == "response.incomplete":
+            incomplete = event.response.incomplete_details
+            reason = incomplete.reason if incomplete else "no details"
+            print(f"\n[Response incomplete] {reason}")
+        elif event.type == "error":
+            print(f"\n[Stream error] {event.code}: {event.message}")
 
 
 async def main():
@@ -53,7 +73,7 @@ async def main():
 
         while True:
             try:
-                user_input = (await asyncio.to_thread(input, "\nYou: ")).strip()
+                user_input = read_prompt()
             except (EOFError, KeyboardInterrupt):
                 print("\nExiting session...")
                 break
